@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <meta name="description" content="HJT213 的在线作品集：三个科研与工程工具，三个生活互动项目。">
+  <title>HJT213 · 作品集</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f8f2;--white:#fff;--ink:#182820;--muted:#506057;--line:#d9e1d8;--lime:#dfef9d;--forest:#203c31;--mono:Consolas,"SFMono-Regular",monospace}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    a:focus-visible,button:focus-visible{outline:3px solid #22755d;outline-offset:4px}
+    .wrap{width:min(1200px,calc(100% - 96px));margin-inline:auto}
+    .icon{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .library{position:absolute;width:0;height:0;overflow:hidden}
+    .skip{position:fixed;top:8px;left:8px;transform:translateY(-150%);z-index:2;background:var(--white);padding:12px}
+    .skip:focus{transform:none}
+    header{border-bottom:1px solid var(--line)}
+    .topbar{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand,.profile{display:inline-flex;align-items:center;gap:10px;font-weight:700}
+    .brand{font:700 16px var(--mono)}
+    .brand-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--lime);border-radius:7px;color:var(--forest)}
+    .profile{font-size:13px;min-height:42px}
+    .profile:hover,.footer-link:hover{color:#19644a}
+    .intro{padding:50px 0 34px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+    .eyebrow,.small-code,.index,.art-label,.count,.footer-id{font-family:var(--mono);font-size:12px}
+    .eyebrow{display:flex;align-items:center;gap:9px;color:var(--forest);font-weight:700;margin:0 0 13px}
+    .eyebrow::before{content:"";width:14px;height:3px;border-radius:2px;background:#4f8862}
+    h1{font-size:64px;line-height:1.1;margin:0 0 14px;font-weight:800}
+    .intro-copy{margin:0;font-size:16px;line-height:1.7;color:var(--muted)}
+    .edition{display:grid;justify-items:end;gap:5px;border-right:3px solid #afca83;padding-right:13px;padding-bottom:2px}
+    .edition strong{font:700 32px/1 var(--mono)}
+    .small-code{color:var(--muted);white-space:nowrap}
+    .workbar{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:14px 0 19px}
+    .filters{display:flex;flex-wrap:wrap;gap:6px}
+    .filters[hidden]{display:none}
+    .filters button{border:1px solid transparent;min-height:40px;padding:0 13px;border-radius:6px;background:transparent;color:var(--muted);font-size:13px;font-weight:650;cursor:pointer}
+    .filters button:hover{border-color:var(--line);color:var(--ink)}
+    .filters button[aria-pressed="true"]{background:var(--forest);color:#fff;border-color:var(--forest)}
+    .count{color:var(--muted);white-space:nowrap}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .project{min-width:0;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+    .project:hover,.project:focus-within{border-color:#9cb3a3;box-shadow:0 8px 24px #1d3b2c13}
+    .project[hidden]{display:none}
+    .art{position:relative;min-width:0;height:198px;display:block;overflow:hidden;background:var(--art-bg)}
+    .art:focus-visible{outline-offset:-5px;z-index:1}
+    .art>svg{display:block;width:100%;height:100%;position:absolute;inset:0;transition:transform .25s ease}
+    .art>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 57%;transition:transform .25s ease}
+    .art:hover>svg,.art:hover>img{transform:scale(1.035)}
+    .art-label{position:absolute;bottom:10px;left:12px;color:var(--forest);background:#fffffff2;border:1px solid #203c3129;border-radius:4px;padding:4px 7px;font-size:10px;font-weight:700}
+    .layout{--art-bg:#deeddf}.gravity{--art-bg:#dce7f4}.tera{--art-bg:#e9e3f2}.tea{--art-bg:#f2e8d5}.kitchen{--art-bg:#f5e0d8}.roam{--art-bg:#d7ebd1}
+    .project-body{padding:18px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+    .meta{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:12px;font-weight:650;margin-bottom:8px}
+    .index{color:#315d47;font-weight:700}
+    .meta span+span{border-left:1px solid var(--line);padding-left:9px}
+    h3{font-size:20px;line-height:1.4;margin:0 0 6px;overflow-wrap:anywhere}
+    .project p{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 16px}
+    .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+    .action{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;min-height:42px;border:1px solid transparent;border-radius:6px;font-size:13px;font-weight:750;white-space:nowrap}
+    .primary{background:var(--lime);color:#22361a;border-color:#d3e585}
+    .primary:hover{background:#cbdf7f}
+    .secondary{border-color:var(--line);color:var(--forest)}
+    .secondary:hover{background:#eef3ec;border-color:#adbdaf}
+    footer{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:40px;margin-bottom:8px;padding:16px 0;color:var(--muted)}
+    .footer-link{display:inline-flex;gap:6px;align-items:center;font-size:13px;min-height:40px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    @media(max-width:1000px){.wrap{width:calc(100% - 56px)}}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.wrap{width:calc(100% - 32px)}.topbar{min-height:59px}.intro{padding:31px 0 23px}.eyebrow{margin-bottom:10px}h1{font-size:46px;margin-bottom:10px}.intro-copy{font-size:14px}.edition{display:none}.workbar{padding:10px 0 14px;gap:6px}.filters{gap:2px}.filters button{padding-inline:7px;font-size:12px}.count{font-size:11px}.grid{grid-template-columns:1fr;gap:16px}.art{height:185px}.project-body{padding:15px}footer{margin-top:26px}}
+    @media(max-width:340px){.count{display:none}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body id="top">
+  <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-3 5 5 5-5m-5 5V3"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.8a5.3 5.3 0 0 0-1.4-3.7 4.9 4.9 0 0 0-.1-3.7s-1.1-.4-3.7 1.4a12.8 12.8 0 0 0-6 0C6.5.9 5.3 1.3 5.3 1.3a4.9 4.9 0 0 0-.1 3.7 5.3 5.3 0 0 0-1.4 3.7c0 5.3 3.1 6.5 6.1 6.8a3.4 3.4 0 0 0-.9 2.6V22"/></symbol>
+  </svg>
+  <a class="skip" href="#projects">跳到项目目录</a>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#top"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span> HJT213</a>
+      <a class="profile" href="https://github.com/HJT213" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">（在新标签页打开）</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">HJT213 / SELECTED WORKS</p>
+        <h1>作品集</h1>
+        <p class="intro-copy">三个科研与工程工具，三个生活互动项目。</p>
+      </div>
+      <div class="edition" aria-hidden="true"><strong>06</strong><span class="small-code">PROJECTS</span></div>
+    </div>
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="sr-only">项目目录</h2>
+      <div class="workbar">
+        <div class="filters" role="group" aria-label="项目分类" hidden>
+          <button type="button" data-filter="all" aria-pressed="true" aria-controls="project-list">全部项目</button>
+          <button type="button" data-filter="tool" aria-pressed="false" aria-controls="project-list">科研工具</button>
+          <button type="button" data-filter="play" aria-pressed="false" aria-controls="project-list">生活互动</button>
+        </div>
+        <span class="count" role="status" aria-live="polite">6 个项目</span>
+      </div>
+      <div id="project-list" class="grid">
+        <article class="project layout" data-category="tool">
+          <a class="art" href="https://hjt213.github.io/layout-optimization/" target="_blank" rel="noopener noreferrer" aria-label="运行家具与窗户布局优化工作台（新标签页）">
+            <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><pattern id="plan-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#81a590" stroke-opacity=".34"/></pattern></defs>
+              <path fill="#deeddf" d="M0 0h600v240H0z"/><path fill="url(#plan-grid)" d="M0 0h600v240H0z"/>
+              <path d="M164 38h273v164H164z" fill="#527b68" opacity=".17" transform="translate(8 8)"/>
+              <path d="M164 38h273v164H164z" fill="#f4f6e7" stroke="#214b3e" stroke-width="5"/>
+              <path d="M237 38h85m115 28v58" fill="none" stroke="#92c8b4" stroke-width="7"/>
+              <path d="M238 35v6m42-6v6m42-6v6m111 25h8m-8 29h8m-8 29h8" stroke="#214b3e" stroke-width="1.4"/>
+              <path d="M176 147h97v44h-97z" fill="#bdcf91" stroke="#446c4b" stroke-width="2"/>
+              <path d="M182 153h18v15h-18zm24 0h61v32h-61z" fill="#d9e6b9" stroke="#648460"/>
+              <rect x="184" y="57" width="44" height="67" rx="7" fill="#a2c6ae" stroke="#446c4b" stroke-width="2"/>
+              <path d="M195 64v53m0-27h26" stroke="#608c70" fill="none"/>
+              <circle cx="276" cy="92" r="23" fill="#dfb690" stroke="#8c7052" stroke-width="2"/><circle cx="276" cy="92" r="12" fill="none" stroke="#ad8d69"/>
+              <rect x="350" y="131" width="73" height="55" rx="4" fill="#e2dda6" stroke="#7e8857" stroke-width="2"/>
+              <path d="M358 145h56m-56 11h56m-56 11h56m-56 11h56" stroke="#9ba06d"/>
+              <path d="M303 186v-55q0-24 25-24h83" fill="none" stroke="#3e8a68" stroke-width="2" stroke-dasharray="5 5"/>
+              <circle cx="303" cy="186" r="4" fill="#3e8a68"/><path d="m403 101 8 6-8 6" fill="none" stroke="#3e8a68" stroke-width="2"/>
+              <path d="M152 65h-27v113h27m16 34v10h265v-10" fill="none" stroke="#4a7964"/>
+              <path d="M461 76h33m-16-16v33M110 190h24m-12-12v24" stroke="#63947e"/>
+            </svg>
+            <span class="art-label">01 / FLOOR PLAN</span>
+          </a>
+          <div class="project-body">
+            <div class="meta"><span class="index">01</span><span>空间设计</span></div>
+            <h3>家具与窗户布局优化工作台</h3>
+            <p>在平面图中调整家具与窗户的位置，探索不同的空间布局。</p>
+            <div class="actions"><a class="action primary" href="https://hjt213.github.io/layout-optimization/" target="_blank" rel="noopener noreferrer">在线运行<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">家具与窗户布局优化工作台（新标签页）</span></a></div>
+          </div>
+        </article>
+        <article class="project gravity" data-category="tool">
+          <a class="art" href="https://hjt213.github.io/gravity-forward-modeling/" target="_blank" rel="noopener noreferrer" aria-label="打开三维重力场正演工作台在线演示（新标签页）">
+            <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><pattern id="gravity-grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#8ca7bd" opacity=".55"/></pattern></defs>
+              <path fill="#dce7f4" d="M0 0h600v240H0z"/><path fill="url(#gravity-grid)" d="M0 0h600v240H0z"/>
+              <path d="m134 108 155-69 175 67-155 75z" fill="#f3f8fc" stroke="#6d8fa7"/>
+              <path d="m134 108 175 73 155-75v21l-155 76-175-74z" fill="#adc4df" stroke="#6d8fa7"/>
+              <path d="M309 181v22" stroke="#6d8fa7"/>
+              <g fill="none" stroke="#7895ae" opacity=".58"><path d="m160 119 155-69m-127 82 155-70m-128 81 156-70m-130 81 158-70m-127 83 155-71m-271 1 175 73m-146-86 177 72m-147-86 174 73m-145-86 173 72m-144-84 173 71"/></g>
+              <g transform="translate(300 109) skewX(-20) scale(1 .56)" fill="none" stroke-width="2.3">
+                <ellipse rx="122" ry="72" stroke="#718ab1"/><ellipse rx="102" ry="61" stroke="#558cb0"/><ellipse rx="82" ry="49" stroke="#4497a5"/><ellipse rx="62" ry="37" stroke="#4ba59d"/><ellipse rx="44" ry="26" fill="#d6e7aa" stroke="#75a579"/><ellipse rx="24" ry="14" fill="#e7d593" stroke="#bca760"/>
+              </g>
+              <path d="m264 132 53-23 55 23-54 24z" fill="#39688f" opacity=".18"/>
+              <path d="m265 113 52-23 54 23-53 25z" fill="#f1cc8b" stroke="#695e76"/><path d="m265 113 53 25v32l-53-25z" fill="#d69175" stroke="#695e76"/><path d="m318 138 53-25v32l-53 25z" fill="#b7748c" stroke="#695e76"/>
+              <path d="M135 108V58m0 50-35 16m35-16 39 16" stroke="#355d79" stroke-width="1.5" fill="none"/>
+              <g fill="#355d79" font-family="monospace" font-size="10"><text x="132" y="52">Z</text><text x="91" y="131">Y</text><text x="176" y="130">X</text></g>
+              <path d="M480 76v64" stroke="#627daf" stroke-width="6"/><path d="M480 87v17" stroke="#479f9d" stroke-width="6"/><path d="M480 76v12" stroke="#d5bd78" stroke-width="6"/>
+            </svg>
+            <span class="art-label">02 / GRAVITY FIELD</span>
+          </a>
+          <div class="project-body">
+            <div class="meta"><span class="index">02</span><span>地球物理</span></div>
+            <h3>三维重力场正演工作台</h3>
+            <p>设置三维模型，计算并查看模型产生的重力响应。</p>
+            <div class="actions">
+              <a class="action primary" href="https://hjt213.github.io/gravity-forward-modeling/" target="_blank" rel="noopener noreferrer">在线演示<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">三维重力场正演工作台（新标签页）</span></a>
+              <a class="action secondary" href="https://github.com/HJT213/gravity-forward-modeling/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>Windows 版下载<span class="sr-only">（新标签页）</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project tera" data-category="tool">
+          <a class="art" href="https://hjt213.github.io/terahertz-destriping/" target="_blank" rel="noopener noreferrer" aria-label="运行玻纤复合材料的太赫兹图像条纹去噪系统（新标签页）">
+            <svg viewBox="0 0 420 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <pattern id="tera-grid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0v15" fill="none" stroke="#ad9abc" opacity=".29"/></pattern>
+                <linearGradient id="heat" x2=".9" y2="1"><stop stop-color="#273c66"/><stop offset=".48" stop-color="#5679a3"/><stop offset=".78" stop-color="#69a69b"/><stop offset="1" stop-color="#bfc58c"/></linearGradient>
+                <radialGradient id="signal"><stop stop-color="#f2d18b"/><stop offset=".42" stop-color="#caba87"/><stop offset=".69" stop-color="#63a99e"/><stop offset="1" stop-color="#5679a3" stop-opacity="0"/></radialGradient>
+                <pattern id="scan" width="8" height="14" patternUnits="userSpaceOnUse"><path d="M1 0v14m3-14v14" stroke="#e6dcb1" opacity=".52"/><path d="M6 0v14" stroke="#14294b" opacity=".7"/></pattern>
+                <g id="scan-image"><rect width="136" height="103" rx="4" fill="url(#heat)"/><ellipse cx="74" cy="53" rx="57" ry="45" fill="url(#signal)"/><ellipse cx="92" cy="40" rx="35" ry="26" fill="url(#signal)" opacity=".8"/><path d="M9 74c18-2 21 14 44 14 22 0 18-15 42-19 9-2 22 3 32 2" fill="none" stroke="#e6d7a1" opacity=".5"/></g>
+              </defs>
+              <path fill="#e9e3f2" d="M0 0h420v200H0z"/><path fill="url(#tera-grid)" d="M0 0h420v200H0z"/>
+              <rect x="41" y="34" width="148" height="133" rx="6" fill="#fcf9ff" stroke="#b7a7c7"/><rect x="231" y="34" width="148" height="133" rx="6" fill="#fcf9ff" stroke="#b7a7c7"/>
+              <use href="#scan-image" x="47" y="52"/><rect x="47" y="52" width="136" height="103" rx="4" fill="url(#scan)"/><use href="#scan-image" x="237" y="52"/>
+              <g fill="#544668" font-family="monospace" font-size="9"><text x="48" y="46">BEFORE</text><text x="238" y="46">AFTER</text></g>
+              <path d="M198 103h24m-7-7 7 7-7 7" fill="none" stroke="#795e95" stroke-width="2"/>
+            </svg>
+            <span class="art-label">03 / THz IMAGING</span>
+          </a>
+          <div class="project-body">
+            <div class="meta"><span class="index">03</span><span>图像处理</span></div>
+            <h3>玻纤复合材料的太赫兹图像条纹去噪系统</h3>
+            <p>处理太赫兹图像中的条纹噪声，对比去噪前后的效果。</p>
+            <div class="actions"><a class="action primary" href="https://hjt213.github.io/terahertz-destriping/" target="_blank" rel="noopener noreferrer">在线运行<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">太赫兹图像条纹去噪系统（新标签页）</span></a></div>
+          </div>
+        </article>
+        <article class="project tea" data-category="play">
+          <a class="art" href="https://hjt213.github.io/tea-luck/" target="_blank" rel="noopener noreferrer" aria-label="体验茶幸运（新标签页）">
+            <svg viewBox="0 0 420 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><pattern id="tea-paper" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 9 0" stroke="#ac9c75" stroke-opacity=".19"/></pattern></defs>
+              <path fill="#f2e8d5" d="M0 0h420v200H0z"/><path fill="url(#tea-paper)" d="M0 0h420v200H0z"/>
+              <g transform="rotate(-16 152 95)"><rect x="124" y="33" width="86" height="130" rx="7" fill="#b16e55" stroke="#854d39"/><rect x="131" y="40" width="72" height="116" rx="4" fill="none" stroke="#edc4a0"/><path d="M142 145 192 52m-50 0 50 93" stroke="#edc4a0" opacity=".55"/></g>
+              <g transform="rotate(16 273 98)"><rect x="220" y="34" width="86" height="130" rx="7" fill="#d5bd83" stroke="#a2844e"/><rect x="227" y="41" width="72" height="116" rx="4" fill="none" stroke="#f5e4bc"/><path d="M240 146 289 52m-49 0 49 94" stroke="#f5e4bc"/></g>
+              <rect x="174" y="23" width="92" height="144" rx="7" fill="#71563f" opacity=".2" transform="translate(4 5)"/>
+              <rect x="174" y="23" width="92" height="144" rx="7" fill="#fdf6e6" stroke="#76805a" stroke-width="1.5"/><rect x="182" y="31" width="76" height="128" rx="4" fill="none" stroke="#b6a985"/>
+              <path d="M211 79c-3-8 8-11 4-19m8 20c-3-7 9-10 5-17" fill="none" stroke="#87916d" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M196 93h45c0 16-10 23-22 23s-22-7-23-23Z" fill="#9da879" stroke="#5d744e" stroke-width="1.5"/>
+              <path d="M241 95c15-3 15 12-5 13m-35 14h36" fill="none" stroke="#5d744e" stroke-width="1.5"/>
+              <path d="M103 75v16m-8-8h16m222 28v20m-10-10h20m-20-67v12m-6-6h12" stroke="#9b7751" stroke-width="1.5"/>
+            </svg>
+            <span class="art-label">04 / TEA &amp; LUCK</span>
+          </a>
+          <div class="project-body">
+            <div class="meta"><span class="index">04</span><span>互动抽牌</span></div>
+            <h3>茶幸运</h3>
+            <p>抽一张茶牌，看看今天会遇见哪杯茶。</p>
+            <div class="actions"><a class="action primary" href="https://hjt213.github.io/tea-luck/" target="_blank" rel="noopener noreferrer">现在抽牌<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">茶幸运（新标签页）</span></a></div>
+          </div>
+        </article>
+        <article class="project kitchen" data-category="play">
+          <a class="art" href="https://hjt213.github.io/a-little-kitchen/" target="_blank" rel="noopener noreferrer" aria-label="体验小小厨房（新标签页）">
+            <svg viewBox="0 0 420 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><pattern id="tiles" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#f9f1d9"/><path d="M20 0H0v20" fill="none" stroke="#cda990"/></pattern></defs>
+              <path fill="#f5e0d8" d="M0 0h420v200H0z"/>
+              <path d="M94 28h232v130H94z" fill="url(#tiles)" stroke="#b48673" stroke-width="1.5"/>
+              <path d="M94 158h232l31 25H65z" fill="#e5b49f" stroke="#b48673"/>
+              <path d="M111 100h198v63H111z" fill="#a4ad81" stroke="#665943" stroke-width="1.5"/>
+              <path d="M112 99h196l9 10H103z" fill="#eac392" stroke="#9f7358" stroke-width="1.5"/>
+              <path d="M118 114h40v43h-40zm44 0h40v43h-40zm82 0h58v43h-58z" fill="#b9c095" stroke="#777e58"/>
+              <path d="M147 124h5m5 0h9m106 1h14" stroke="#566149" stroke-width="2" stroke-linecap="round"/>
+              <rect x="205" y="107" width="36" height="54" rx="2" fill="#cf8c78" stroke="#905d53"/>
+              <rect x="210" y="123" width="26" height="25" rx="2" fill="#69565a"/><path d="M213 129h20" stroke="#e9d5b5"/>
+              <circle cx="213" cy="115" r="2" fill="#f7e6c8"/><circle cx="223" cy="115" r="2" fill="#f7e6c8"/><circle cx="233" cy="115" r="2" fill="#f7e6c8"/>
+              <path d="M116 63h78v7h-78z" fill="#b98364" stroke="#9a6e54"/><path d="M135 49h17l-2 14h-13zm24-6h15l-1 20h-13z" fill="#db9d7b" stroke="#9b6f5a"/>
+              <path d="M224 43h26v31h-26zm26 0h47v31h-47z" fill="#a8b38a" stroke="#727b58"/><path d="M242 60h3m10 0h3" stroke="#52604c" stroke-width="2" stroke-linecap="round"/>
+              <path d="M215 91h23l-3 9h-17z" fill="#c37766" stroke="#855b52"/><path d="M211 90h30m-20-3h10m-8-3h6" stroke="#855b52" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M281 86h16l-2 14h-12z" fill="#c47863" stroke="#986251"/><path d="M289 86c-1-6-8-12-10-10m10 10c1-8 5-11 9-11m-9 11v-15" fill="none" stroke="#567a56" stroke-width="1.7"/>
+            </svg>
+            <span class="art-label">05 / LITTLE KITCHEN</span>
+          </a>
+          <div class="project-body">
+            <div class="meta"><span class="index">05</span><span>生活互动</span></div>
+            <h3>小小厨房</h3>
+            <p>进入线上小厨房，体验轻松的厨房互动。</p>
+            <div class="actions"><a class="action primary" href="https://hjt213.github.io/a-little-kitchen/" target="_blank" rel="noopener noreferrer">进入厨房<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">小小厨房（新标签页）</span></a></div>
+          </div>
+        </article>
+        <article class="project roam" data-category="play">
+          <a class="art" href="https://hjt213.github.io/Roam-China/" target="_blank" rel="noopener noreferrer" aria-label="体验漫游中国（新标签页）">
+            <img src="./roam-china-cover.webp" alt="" width="900" height="468" decoding="async">
+            <span class="art-label">06 / ROAM CHINA</span>
+          </a>
+          <div class="project-body">
+            <div class="meta"><span class="index">06</span><span>旅行规划</span></div>
+            <h3>漫游中国</h3>
+            <p>按旅行偏好和季节定制国内路线，查看沿途景点、美食和交通建议，还能带着旅行小人逐站打卡。</p>
+            <div class="actions"><a class="action primary" href="https://hjt213.github.io/Roam-China/" target="_blank" rel="noopener noreferrer">规划旅行<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">漫游中国（新标签页）</span></a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <footer>
+      <span class="footer-id">HJT213 / PORTFOLIO</span>
+      <a class="footer-link" href="#top">返回顶部<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const filters = document.querySelector('.filters');
+      const buttons = Array.from(filters.querySelectorAll('button'));
+      const projects = Array.from(document.querySelectorAll('.project'));
+      const count = document.querySelector('.count');
+      filters.hidden = false;
+      filters.addEventListener('click', (event) => {
+        const selected = event.target.closest('button[data-filter]');
+        if (!selected) return;
+        const category = selected.dataset.filter;
+        let total = 0;
+        for (const button of buttons) button.setAttribute('aria-pressed', String(button === selected));
+        for (const project of projects) {
+          const show = category === 'all' || project.dataset.category === category;
+          project.hidden = !show;
+          if (show) total++;
+        }
+        count.textContent = total + ' 个项目';
+      });
+    })();
+  </script>
+</body>
+</html>
